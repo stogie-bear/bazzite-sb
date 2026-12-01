@@ -1,27 +1,31 @@
 #!/bin/bash
-
 set -ouex pipefail
 
 # Copy the contents of system_files/ of the git repo to /
 cp -avf "/ctx/system_files"/. /
 
-### Install packages
+# 1. Install Brave Origin from Brave's official RPM repository
+curl -fsSLo /etc/yum.repos.d/brave-browser.repo https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
+rpm --import https://brave-browser-rpm-release.s3.brave.com/brave-core.asc
+dnf5 install -y brave-origin
+rm -f /etc/yum.repos.d/brave-browser.repo
 
-# Packages can be installed from any enabled yum repo on the image.
-# RPMfusion repos are available by default in ublue main images
-# List of rpmfusion packages can be found here:
-# https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
+# 2. Install LACT (AMD GPU control) + Virtualization & Container tools
+dnf5 install -y \
+  lact \
+  libvirt \
+  virt-manager \
+  qemu-kvm \
+  edk2-ovmf \
+  swtpm \
+  docker-cli \
+  docker-compose
 
-# this installs a package from fedora repos
-dnf5 install -y tmux
+# 3. Clean up DNF cache
+dnf5 clean all
 
-# Use a COPR Example:
-#
-# dnf5 -y copr enable ublue-os/staging
-# dnf5 -y install package
-# Disable COPRs so they don't end up enabled on the final image:
-# dnf5 -y copr disable ublue-os/staging
-
-#### Example for enabling a System Unit File
-
+# 4. Enable system daemons and first-boot Flatpak installer
+systemctl enable lactd.service
+systemctl enable libvirtd.service
 systemctl enable podman.socket
+systemctl enable custom-flatpak-setup.service
