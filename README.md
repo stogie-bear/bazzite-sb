@@ -1,3 +1,19 @@
+# Bazzite-SB
+
+This is my personal Bazzite image built from UBlue templates. It has the following properties:
+- Compatible with modern AMD/Intel.
+- Gaming Mode
+- KDE
+- Cosmic
+- Boots to SDDM login screen to choose between a desktop DE and Gaming Mode (choose Steam Big Picture Plus) - making login password protected, so this can be used on, say, a laptop that's not just for gaming.
+- Includes container tools, VM, Brave Origin, Artcraft
+
+This is partly aspirational. Cosmic is currently borked and I won't be able to fix it until some upstream issues are resolved. This image is running great in game mode and KDE but freezes in Cosmic. More info in my Issues tab.
+
+The original text from the UBlue template repo is below. Making a custom UBlue derivative with this is quite easy. I didn't make that many changes so if you're reading this I'd encourage you to browse my files to see how easy this is to use, if you know Git basic and Fedora packaging.
+
+
+
 # image-template
 
 This repository is meant to be a template for building your own custom [bootc](https://github.com/bootc-dev/bootc) image. This template is the recommended way to make customizations to any image published by the Universal Blue Project.
