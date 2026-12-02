@@ -2,14 +2,11 @@
 Description=Install custom Flatpaks on first boot
 After=network-online.target
 Wants=network-online.target
-ConditionPathExists=!/var/lib/custom-flatpaks-installed
 
 [Service]
 Type=oneshot
 ExecStart=/usr/bin/flatpak remote-add --if-not-exists --system artcraft https://getartcraft.com/artcraft-oci.flatpakrepo
-ExecStart=/usr/bin/flatpak install --system -y artcraft ai.storyteller.artcraft-launcher
-ExecStart=/usr/bin/touch /var/lib/custom-flatpaks-installed
-RemainAfterExit=yes
+ExecStart=/usr/bin/dbus-run-session -- /usr/bin/flatpak install --system -y artcraft ai.storyteller.artcraft-launcher
 
 [Install]
 WantedBy=multi-user.target
