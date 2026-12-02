@@ -10,9 +10,8 @@ rpm --import https://brave-browser-rpm-release.s3.brave.com/brave-core.asc
 dnf5 install -y brave-origin
 rm -f /etc/yum.repos.d/brave-browser.repo
 
-# 2. Install LACT (AMD GPU control) + Virtualization & Container tools
+# 2. Install Virtualization & Container tools
 dnf5 install -y \
-  lact \
   libvirt \
   virt-manager \
   qemu-kvm \
@@ -25,7 +24,6 @@ dnf5 install -y \
 dnf5 clean all
 
 # 4. Enable system daemons and first-boot Flatpak installer
-systemctl enable lactd.service
 systemctl enable libvirtd.service
 systemctl enable podman.socket
 systemctl enable custom-flatpak-setup.service
