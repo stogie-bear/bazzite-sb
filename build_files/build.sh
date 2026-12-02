@@ -9,7 +9,7 @@ curl -fsSLo /etc/yum.repos.d/brave-browser.repo https://brave-browser-rpm-releas
 rpm --import https://brave-browser-rpm-release.s3.brave.com/brave-core.asc
 dnf5 install -y brave-origin
 # Install COSMIC Desktop alongside Plasma (keep SDDM as display manager)
-dnf5 group install -y cosmic-desktop --exclude=cosmic-greeter,greetd
+dnf5 group install -y cosmic-desktop
 rm -f /etc/yum.repos.d/brave-browser.repo
 
 # 2. Install Virtualization & Container tools
@@ -37,3 +37,5 @@ dnf5 clean all
 systemctl enable libvirtd.service
 systemctl enable podman.socket
 systemctl enable custom-flatpak-setup.service
+systemctl disable cosmic-greeter.service greetd.service || true
+systemctl enable sddm.service
