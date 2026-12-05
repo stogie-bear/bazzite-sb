@@ -12,13 +12,8 @@ dnf5 install -y brave-origin
 dnf5 group install -y cosmic-desktop
 rm -f /etc/yum.repos.d/brave-browser.repo
 
-# 2. Install Virtualization & Container tools
+# 2. Install Container tools (VM stack handled via ujust setup-virtualization)
 dnf5 install -y \
-  libvirt \
-  virt-manager \
-  qemu-kvm \
-  edk2-ovmf \
-  swtpm \
   docker-cli \
   docker-compose
 
@@ -34,7 +29,6 @@ dnf5 install -y \
 dnf5 clean all
 
 # 5. Enable system daemons and first-boot Flatpak installer
-systemctl enable libvirtd.service
 systemctl enable podman.socket
 systemctl enable custom-flatpak-setup.service
 systemctl disable cosmic-greeter.service greetd.service || true
